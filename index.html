@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#581b2d">
+  <meta name="description" content="A simple, interactive guide to finding your way around the wedding venue.">
+  <title>Venue Rescue | Wedding Seating Chaos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23581b2d'/%3E%3Ctext x='50' y='69' text-anchor='middle' font-family='Georgia' font-size='60' fill='%23fffaf2'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Venue Rescue home">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span><strong>VENUE RESCUE</strong><small>Wedding wayfinder</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#planner">Find a place</a>
+      <a href="#venue-map">Venue map</a>
+      <a href="#demo-tools">Demo tools</a>
+    </nav>
+    <span class="open-indicator"><span></span> Venue guide</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A little help, right when you need it</p>
+        <h1>Lost in the celebration?<br><em>We’ll get you there.</em></h1>
+        <p class="hero-description">Choose where you are, search for a place by name or ID, and follow clear steps across the venue.</p>
+      </div>
+      <div class="hero-note"><span aria-hidden="true">✦</span><span>Find your way without<br>knowing the venue by heart.</span></div>
+    </section>
+
+    <section class="content-grid" id="planner">
+      <div class="planner card">
+        <div class="section-heading">
+          <div><p class="eyebrow">Your next stop</p><h2>Where do you need to go?</h2></div>
+          <span class="step-badge">01</span>
+        </div>
+
+        <div class="field-group">
+          <label for="start-search">I’m currently at</label>
+          <div class="search-wrap">
+            <span class="field-icon" aria-hidden="true">⌖</span>
+            <input id="start-search" type="search" placeholder="Search a place or ID…" autocomplete="off" aria-controls="start-suggestions" aria-autocomplete="list">
+            <div id="start-suggestions" class="suggestions" role="listbox" hidden></div>
+          </div>
+          <p class="field-hint">Not sure? Type a few letters or tap a place on the map.</p>
+          <p class="selection-note" id="start-selected" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group destination-field">
+          <label for="destination-search">I want to find</label>
+          <div class="search-wrap">
+            <span class="field-icon destination-icon" aria-hidden="true">◎</span>
+            <input id="destination-search" type="search" placeholder="Try “bridal”, “food” or “L1”…" autocomplete="off" aria-controls="destination-suggestions" aria-autocomplete="list">
+            <div id="destination-suggestions" class="suggestions" role="listbox" hidden></div>
+          </div>
+          <p class="field-hint">Names, partial IDs and place keywords all work.</p>
+          <p class="selection-note" id="destination-selected" aria-live="polite"></p>
+        </div>
+
+        <div class="route-choice">
+          <span class="choice-label">How should we choose your route?</span>
+          <label><input type="radio" name="route-mode" value="distance" checked><span><strong>Shortest distance</strong><small>Best when you want less walking</small></span></label>
+          <label><input type="radio" name="route-mode" value="fewest"><span><strong>Fewest connections</strong><small>Best when you want fewer trail changes</small></span></label>
+        </div>
+        <div class="planner-actions">
+          <button class="button button-primary" id="find-route" type="button"><span aria-hidden="true">➜</span> Find my way</button>
+          <button class="button button-help" id="lost-button" type="button"><span aria-hidden="true">!</span> Help! I’m lost</button>
+        </div>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="quick-panel">
+        <div class="quick-heading"><div><p class="eyebrow">Quick destinations</p><h2>Popular places</h2></div><span aria-hidden="true">↗</span></div>
+        <p class="quick-intro">One tap sets your destination. You can still change it anytime.</p>
+        <div class="quick-list" id="quick-destinations"></div>
+        <p class="dataset-note"><strong>Using your supplied venue map.</strong> No restroom location appears in its location data, so it is not shown as a destination.</p>
+      </aside>
+    </section>
+
+    <section class="map-section card" id="venue-map">
+      <div class="section-heading map-heading">
+        <div><p class="eyebrow">Your venue at a glance</p><h2>Trail map</h2></div>
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="legend-line open-line"></i>Open trail</span>
+          <span><i class="legend-line closed-line"></i>Closed trail</span>
+          <span><i class="legend-dot start-dot"></i>Your location</span>
+          <span><i class="legend-dot destination-dot"></i>Destination</span>
+        </div>
+      </div>
+      <p class="map-help">Tap a location to use it as your current place. Trail labels show distance in meters.</p>
+      <div class="map-scroll">
+        <svg id="venue-graph" class="venue-graph" viewBox="0 0 940 475" role="img" aria-label="Interactive map showing all venue locations and connecting trails"></svg>
+      </div>
+      <div class="trail-controls">
+        <div class="trail-control-copy"><strong>Trail status</strong><span>Changes recalculate your route immediately.</span></div>
+        <label for="trail-select" class="visually-hidden">Select a trail to update</label>
+        <select id="trail-select"></select>
+        <button id="toggle-trail" class="button button-secondary" type="button">Close trail</button>
+        <button id="reset-trails" class="text-button" type="button">Reset to supplied data</button>
+      </div>
+    </section>
+
+    <section class="route-section" id="route-results" aria-live="polite">
+      <div class="section-heading route-title">
+        <div><p class="eyebrow">Your directions</p><h2>Route details</h2></div>
+        <span class="route-status" id="route-status">Choose a start and destination</span>
+      </div>
+      <div class="route-comparison" id="route-comparison">
+        <article class="route-option" id="distance-option">
+          <div class="route-option-header"><span class="route-icon">↗</span><div><strong>Shortest weighted route</strong><small>Dijkstra · minimizes the selected trail weight</small></div></div>
+          <label class="route-weight-control" for="route-weight">Optimize for
+            <select id="route-weight">
+              <option value="distance">Distance (meters)</option>
+              <option value="travel_time">Travel time (min)</option>
+              <option value="danger_score">Danger score</option>
+            </select>
+          </label>
+          <p class="option-path" id="distance-path">Your route will appear here.</p>
+          <button type="button" class="choose-route" data-route="distance">Use this route</button>
+        </article>
+        <article class="route-option" id="fewest-option">
+          <div class="route-option-header"><span class="route-icon route-icon-alt">⌁</span><div><strong>Fewest connections</strong><small>BFS · minimizes trail segments</small></div></div>
+          <p class="option-path" id="fewest-path">Your route will appear here.</p>
+          <button type="button" class="choose-route" data-route="fewest">Use this route</button>
+        </article>
+      </div>
+      <article class="directions-card card" id="directions-card">
+        <div class="directions-empty"><span aria-hidden="true">✧</span><strong>Your directions will show up here</strong><p>Select your current place and a destination, then choose <em>Find my way</em>.</p></div>
+      </article>
+    </section>
+
+    <section class="demo-section card" id="demo-tools">
+      <div class="section-heading">
+        <div><p class="eyebrow">For the curious</p><h2>Algorithm demo tools</h2></div>
+        <span class="step-badge step-badge-muted">DSA</span>
+      </div>
+      <p class="demo-intro">See the same graph algorithms that power your route, or sort and search the supplied location records.</p>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <h3>Explore with DFS</h3>
+          <p>Lists every location reachable from your selected starting point.</p>
+          <button class="button button-secondary" id="run-dfs" type="button">Run DFS traversal</button>
+          <output class="demo-output" id="dfs-output">Choose a starting point above.</output>
+        </div>
+        <div class="demo-card">
+          <h3>Sort locations</h3>
+          <p>Compare the supplied stable insertion sort and merge sort.</p>
+          <div class="demo-controls">
+            <label for="sort-key">Sort by</label>
+            <select id="sort-key"><option value="name">Name</option><option value="elevation">Elevation</option><option value="risk_level">Risk level</option></select>
+            <label for="sort-algorithm">Algorithm</label>
+            <select id="sort-algorithm"><option value="merge">Merge sort</option><option value="insertion">Insertion sort</option></select>
+          </div>
+          <button class="button button-secondary" id="run-sort" type="button">Sort locations</button>
+          <output class="demo-output demo-output-table" id="sort-output">Sorted records will appear here.</output>
+        </div>
+        <div class="demo-card">
+          <h3>Exact attribute search</h3>
+          <p>Compare linear search with binary search (which sorts a copy first).</p>
+          <div class="demo-controls">
+            <label for="search-key">Find exact value in</label>
+            <select id="search-key"><option value="name">Name</option><option value="location_id">Location ID</option><option value="type">Type</option><option value="risk_level">Risk level</option></select>
+            <label for="exact-search">Exact value</label>
+            <input id="exact-search" type="text" placeholder="e.g. Wedding Hall">
+          </div>
+          <div class="button-row">
+            <button class="button button-secondary" id="run-linear" type="button">Linear search</button>
+            <button class="button button-secondary" id="run-binary" type="button">Binary search</button>
+          </div>
+          <output class="demo-output" id="search-output">Search results will appear here.</output>
+        </div>
+        <div class="demo-card">
+          <h3>Route algorithm results</h3>
+          <p>Both route calculations use the currently open trails and the supplied edge weights.</p>
+          <output class="demo-output" id="algorithm-output">Calculate a route to see BFS and Dijkstra results.</output>
+        </div>
+      </div>
+      <p class="demo-footnote">BFS minimizes the number of trails, not distance. Dijkstra minimizes the selected non-negative weight. Closed trails are excluded from both.</p>
+    </section>
+  </main>
+
+  <footer><span>Venue Rescue</span><span>Routes use the supplied locations, trails and weights. Please follow venue staff guidance.</span></footer>
+</body>
+</html>

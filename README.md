@@ -1,2 +1,56 @@
-# wedding-seating-chaos
-Wedding venue navigation dashboard — Venue Rescue
+# Venue Rescue — Wedding Seating Chaos
+
+A static, responsive venue navigation dashboard built from the supplied Python
+project and its `locations.csv` / `trails.csv`. It runs locally or on GitHub
+Pages without a backend, API key, package install, or build step.
+
+## Run it
+
+Open `index.html` in a modern browser. For a local HTTP server, run
+`python -m http.server` in this folder and visit `http://localhost:8000`.
+Publish these five files from a GitHub Pages branch or folder to host it.
+
+## Preserving the supplied project
+
+`data.js` is a typed, browser-ready copy of the supplied CSV records:
+
+- 15 locations and all 24 declared trails are retained, including isolated
+  location L15 and the originally closed L13–L14 trail.
+- Trail distances, travel times, danger scores, and statuses are unchanged.
+- Trail distance values are displayed as meters exactly as recorded (for
+  example, a route may show 8.3 m); values are not converted or multiplied.
+- No locations, connections, or weights are added. The supplied graph module's
+  undirected adjacency-list representation and open-trails-only rule are
+  reproduced in `buildGraph`.
+- DFS, BFS, Dijkstra, path-cost, insertion sort, merge sort, linear search, and
+  binary search in `script.js` follow the corresponding supplied Python
+  implementations. Dijkstra uses the same three criteria and a binary
+  min-heap. The venue map uses the node layout in the supplied Tkinter GUI.
+
+The uploaded dataset does not contain a restroom/washroom location. The UI
+therefore shows a clearly disabled restroom shortcut rather than inventing a
+destination. Food locations and both emergency exits are available as quick
+destinations. The supplied dataset also
+uses a numeric `supplies` column, so that original value is preserved.
+
+## Features
+
+- Partial and case-insensitive place/ID search, keyword aliases, and bounded
+  edit-distance typo suggestions. Suggestions must be explicitly selected;
+  an uncertain fuzzy result is never selected automatically.
+- Searchable start and destination selection, quick destinations, and
+  guest-friendly route steps.
+- BFS fewest-connections and Dijkstra shortest-distance comparison, route
+  length, travel-time sum, connection count, and an interactive SVG graph.
+- Live trail opening/closing, graph rebuild, route recalculation, and reset to
+  the supplied statuses. Closed edges are visible and excluded from routing.
+- A decorative illustrated map backdrop sits behind the interactive graph;
+  only the graph nodes and edges represent the supplied venue data.
+- DFS traversal, insertion/merge sort demonstrations, and exact
+  linear/binary-search demonstrations.
+
+The project brief describes the assessed submission as a Python console
+application, while this browser dashboard is an additional interface. Keep the
+original Python modules intact if they are required for the course checker.
+Record this AI-assisted adaptation in the team's `expedition_log.md`, as the
+project brief requires.

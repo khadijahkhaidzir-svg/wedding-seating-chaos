@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 475" fill="none">
+  <rect width="940" height="475" fill="#f6efe4"/>
+  <g stroke="#9f8f79" stroke-opacity=".14" stroke-width="1.4">
+    <path d="M-30 92c82-62 163 31 235-7s137-56 217-8 130 38 199-4 140-53 211-4 99 34 143 12"/>
+    <path d="M-35 104c83-62 163 31 235-7s137-56 217-8 130 38 199-4 140-53 211-4 99 34 143 12"/>
+    <path d="M-40 116c83-62 163 31 235-7s137-56 217-8 130 38 199-4 140-53 211-4 99 34 143 12"/>
+    <path d="M-20 348c77-42 142-20 209 11s141 38 206 4 123-67 197-35 153 62 218 26 102-51 153-20"/>
+    <path d="M-20 360c77-42 142-20 209 11s141 38 206 4 123-67 197-35 153 62 218 26 102-51 153-20"/>
+    <path d="M-20 372c77-42 142-20 209 11s141 38 206 4 123-67 197-35 153 62 218 26 102-51 153-20"/>
+  </g>
+  <g fill="#a8ad8c" fill-opacity=".14" stroke="#788269" stroke-opacity=".32" stroke-width="1.4">
+    <path d="M43 220c-12-23-2-43 17-45 2-23 31-29 44-9 23-4 37 19 24 38 14 20 1 42-21 42-13 20-40 14-45-7-18 2-29-7-19-19Z"/>
+    <path d="M786 327c-12-23-2-43 17-45 2-23 31-29 44-9 23-4 37 19 24 38 14 20 1 42-21 42-13 20-40 14-45-7-18 2-29-7-19-19Z"/>
+    <path d="M843 107c-11-20-2-37 15-39 2-20 27-26 39-8 20-4 32 16 21 33 12 17 1 37-18 37-11 18-35 12-39-6-16 2-25-6-18-17Z"/>
+  </g>
+  <g fill="#b1844b" fill-opacity=".22" stroke="#9a7049" stroke-opacity=".45" stroke-width="1">
+    <circle cx="91" cy="225" r="4"/><circle cx="76" cy="218" r="4"/><circle cx="82" cy="235" r="4"/><circle cx="101" cy="216" r="4"/><circle cx="105" cy="233" r="4"/>
+    <circle cx="834" cy="332" r="4"/><circle cx="819" cy="325" r="4"/><circle cx="825" cy="342" r="4"/><circle cx="844" cy="323" r="4"/><circle cx="848" cy="340" r="4"/>
+    <circle cx="882" cy="111" r="4"/><circle cx="868" cy="105" r="4"/><circle cx="874" cy="121" r="4"/><circle cx="892" cy="101" r="4"/>
+  </g>
+  <g stroke="#8f6c58" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="4 7">
+    <path d="M120 277c70 40 127 50 208 37s129-42 195-21 107 70 183 65"/>
+    <path d="M252 153c53-30 91-19 128 4s71 20 109-3"/>
+  </g>
+  <g transform="translate(465 88)" stroke="#7b3043" stroke-opacity=".19" fill="#fffaf2" fill-opacity=".36">
+    <circle r="32"/>
+    <path d="M-20 2h40M-15-8h30M-9-17h18M-16 2l4 18h24l4-18M-5-27v10M5-27v10"/>
+    <path d="M-26 2h52" stroke-width="2"/>
+  </g>
+  <g fill="#7b3043" fill-opacity=".22" font-family="Georgia,serif" font-size="11" letter-spacing="2">
+    <text x="403" y="142">GARDEN PAVILION</text>
+    <text x="33" y="300">GARDEN</text>
+    <text x="794" y="392">GARDEN</text>
+  </g>
+  <g stroke="#b1844b" stroke-opacity=".45" stroke-width="1">
+    <path d="M18 24h26m-13-13v26M896 444h26m-13-13v26"/>
+    <circle cx="31" cy="24" r="11"/><circle cx="909" cy="444" r="11"/>
+  </g>
+</svg>

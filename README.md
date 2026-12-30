@@ -32,8 +32,13 @@ supplied trail records:
   measured architectural plan.
 - Every CSV location has an individual, locally stored vector illustration.
   Illustrations are explicitly labeled as artwork, not real venue photographs.
-- Map markers are category-coded and open location details; route starts,
-  destinations, and chosen paths remain highlighted on the floor-plan map.
+- The schematic floor plan groups the supplied locations into guest/reception,
+  wedding/seating, preparation, kitchen/catering, and perimeter exit areas.
+  Group labels do not add locations or categories; every connection still comes
+  from the supplied trails.
+- Map markers are category-coded and open location details. The image panel
+  sits beside the map on desktop and below it on mobile; route endpoints and
+  selected paths are highlighted, with a clear-route control.
 
 The updated location CSV does not contain a restroom/washroom location, so the
 dashboard does not invent one. The supplied dataset also uses a numeric

@@ -85,37 +85,46 @@
     </section>
 
     <section class="map-section card" id="venue-map">
-      <div class="section-heading map-heading">
-        <div><p class="eyebrow">Your venue at a glance</p><h2>Trail map</h2></div>
-        <div class="map-legend" aria-label="Map legend">
-          <span><i class="legend-line open-line"></i>Open trail</span>
-          <span><i class="legend-line closed-line"></i>Closed trail</span>
-          <span><i class="legend-dot start-dot"></i>Your location</span>
-          <span><i class="legend-dot destination-dot"></i>Destination</span>
-        </div>
-      </div>
-      <p class="map-help">Select a marker to see its illustrated location guide. Set a route start or destination from the details panel. Hover over a trail or calculate a route to see distance labels.</p>
-      <div class="map-scroll">
-        <svg id="venue-graph" class="venue-graph" viewBox="0 0 940 475" role="img" aria-label="Illustrated wedding venue plan with clickable locations and connecting trails"></svg>
-      </div>
-      <aside class="location-details card" id="location-details" aria-labelledby="location-name" hidden>
-        <button class="location-close" id="location-close" type="button" aria-label="Close location details">×</button>
-        <figure class="location-visual">
-          <img id="location-image" src="assets/locations/placeholder.svg" alt="" width="640" height="360" loading="lazy">
-          <figcaption id="location-image-caption">Illustration · not a real venue photograph.</figcaption>
-        </figure>
-        <div class="location-copy">
-          <p class="location-category" id="location-category"></p>
-          <h3 id="location-name"></h3>
-          <p class="location-code" id="location-id"></p>
-          <p class="location-description" id="location-description"></p>
-          <dl class="location-metadata" id="location-metadata"></dl>
-          <div class="location-actions">
-            <button class="button button-secondary" id="location-use-start" type="button">Set as starting point</button>
-            <button class="button button-primary" id="location-use-destination" type="button">Set as destination</button>
+      <div class="map-heading">
+        <div class="section-heading map-heading-main">
+          <div><p class="eyebrow">Your venue at a glance</p><h2>Venue floor plan</h2></div>
+          <div class="map-legend" aria-label="Pathway and route legend">
+            <span><i class="legend-line open-line"></i>Open trail</span>
+            <span><i class="legend-line closed-line"></i>Closed trail</span>
+            <span><i class="legend-line route-line"></i>Selected route</span>
+            <span><i class="legend-dot start-dot"></i>Starting point</span>
+            <span><i class="legend-dot destination-dot"></i>Destination</span>
+            <span><i class="legend-dot via-dot"></i>Route stop</span>
           </div>
         </div>
-      </aside>
+        <div class="category-legend" id="category-legend" aria-label="Location category legend"></div>
+      </div>
+      <p class="map-help">Select a marker for its illustrated guide. Choose a starting point and destination in the panel or by search to highlight a route.</p>
+      <div class="map-layout" id="map-layout">
+        <div class="map-board">
+          <div class="map-scroll">
+            <svg id="venue-graph" class="venue-graph" viewBox="0 0 1200 760" role="img" aria-label="Sectioned wedding venue floor plan with clickable locations and existing trails"></svg>
+          </div>
+        </div>
+        <aside class="location-details card" id="location-details" aria-labelledby="location-name" hidden>
+          <button class="location-close" id="location-close" type="button" aria-label="Close location details">×</button>
+          <figure class="location-visual">
+            <img id="location-image" src="assets/locations/placeholder.svg" alt="" width="640" height="360" loading="lazy">
+            <figcaption id="location-image-caption">Illustration · not a real venue photograph.</figcaption>
+          </figure>
+          <div class="location-copy">
+            <p class="location-category" id="location-category"></p>
+            <h3 id="location-name"></h3>
+            <p class="location-code" id="location-id"></p>
+            <p class="location-description" id="location-description"></p>
+            <dl class="location-metadata" id="location-metadata"></dl>
+            <div class="location-actions">
+              <button class="button button-secondary" id="location-use-start" type="button">Set as starting point</button>
+              <button class="button button-primary" id="location-use-destination" type="button">Set as destination</button>
+            </div>
+          </div>
+        </aside>
+      </div>
       <div class="trail-controls">
         <div class="trail-control-copy"><strong>Trail status</strong><span>Changes recalculate your route immediately.</span></div>
         <label for="trail-select" class="visually-hidden">Select a trail to update</label>
@@ -128,7 +137,10 @@
     <section class="route-section" id="route-results" aria-live="polite">
       <div class="section-heading route-title">
         <div><p class="eyebrow">Your directions</p><h2>Route details</h2></div>
-        <span class="route-status" id="route-status">Choose a start and destination</span>
+        <div class="route-title-actions">
+          <span class="route-status" id="route-status">Choose a start and destination</span>
+          <button class="text-button" id="clear-route" type="button">Clear route</button>
+        </div>
       </div>
       <div class="route-comparison" id="route-comparison">
         <article class="route-option" id="distance-option">

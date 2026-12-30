@@ -20,10 +20,10 @@ const VENUE_ALIASES = {
 };
 
 const NODE_POSITIONS = {
-  L01: [75, 265], L02: [185, 165], L03: [72, 78], L04: [300, 145],
-  L05: [405, 260], L06: [530, 165], L07: [235, 365], L08: [655, 265],
-  L09: [520, 380], L10: [795, 370], L11: [790, 175], L12: [365, 78],
-  L13: [868, 78], L14: [882, 285], L15: [84, 405]
+  L01: [105, 290], L02: [215, 190], L03: [80, 78], L04: [215, 325],
+  L05: [340, 270], L06: [525, 205], L07: [130, 560], L08: [690, 360],
+  L09: [690, 565], L10: [1015, 500], L11: [875, 330], L12: [300, 560],
+  L13: [1015, 230], L14: [1140, 665], L15: [875, 580]
 };
 
 const QUICK_DESTINATIONS = ["L03", "L14", "L06", "L09", "L08", "L07", "L12", "L01", "L02", "L10"];
@@ -371,6 +371,7 @@ function initializeVenueRescue(data) {
   function showLocationDetails(location) {
     selectedLocationId = location.location_id;
     const panel = byId("location-details");
+    byId("map-layout").classList.add("details-open");
     const image = byId("location-image");
     byId("location-name").textContent = location.name;
     byId("location-id").textContent = location.location_id;
@@ -404,6 +405,25 @@ function initializeVenueRescue(data) {
     panel.hidden = false;
   }
 
+  function renderCategoryLegend() {
+    const legend = byId("category-legend");
+    legend.replaceChildren();
+    const categories = [...new Set(locations.map(location => location.type))].sort();
+    for (const category of categories) {
+      const item = document.createElement("span");
+      item.className = "category-legend-item";
+      item.dataset.type = category;
+      const icon = document.createElement("span");
+      icon.className = "category-legend-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = CATEGORY_ICONS[category] || "•";
+      const name = document.createElement("span");
+      name.textContent = category;
+      item.append(icon, name);
+      legend.append(item);
+    }
+  }
+
   function chooseLocation(which, location, inputElement, suggestionsElement) {
     const isStart = which === "start";
     if (isStart) selectedStart = location.location_id;
@@ -427,6 +447,26 @@ function initializeVenueRescue(data) {
     byId("directions-card").innerHTML = `<div class="directions-empty"><span aria-hidden="true">✧</span><strong>Your directions will show up here</strong><p>Select your current place and a destination, then choose <em>Find my way</em>.</p></div>`;
     byId("algorithm-output").textContent = "Calculate a route to see BFS and Dijkstra results.";
     setRouteStatus("Choose a start and destination", "");
+  }
+
+  function clearRouteSelections() {
+    selectedStart = null;
+    selectedDestination = null;
+    selectedLocationId = null;
+    activeMode = "distance";
+    for (const which of ["start", "destination"]) {
+      const input = byId(`${which}-search`);
+      input.value = "";
+      input.dataset.selectedId = "";
+      byId(`${which}-selected`).textContent = "";
+      byId(`${which}-suggestions`).hidden = true;
+    }
+    document.querySelector('input[name="route-mode"][value="distance"]').checked = true;
+    byId("form-message").textContent = "";
+    byId("location-details").hidden = true;
+    byId("map-layout").classList.remove("details-open");
+    clearPreviousRoute();
+    renderGraph();
   }
 
   function populateSuggestions(which) {
@@ -529,23 +569,22 @@ function initializeVenueRescue(data) {
     if (!svg) return;
     const ns = "http://www.w3.org/2000/svg";
     svg.replaceChildren();
+    const backdrop = document.createElementNS(ns, "image");
+    backdrop.setAttribute("href", "venue-map-art.svg");
+    backdrop.setAttribute("x", "0");
+    backdrop.setAttribute("y", "0");
+    backdrop.setAttribute("width", "1200");
+    backdrop.setAttribute("height", "760");
+    backdrop.setAttribute("aria-hidden", "true");
+    backdrop.setAttribute("pointer-events", "none");
+    svg.append(backdrop);
     const edgesGroup = document.createElementNS(ns, "g");
-    for (const [index, trail] of trails.entries()) {
+    for (const trail of trails) {
       const [x1, y1] = NODE_POSITIONS[trail.source];
       const [x2, y2] = NODE_POSITIONS[trail.destination];
-      const dx = x2 - x1;
-      const dy = y2 - y1;
-      const length = Math.hypot(dx, dy) || 1;
-      const curve = (index % 2 === 0 ? 1 : -1) * Math.min(24, length * 0.08);
-      const controlX = (x1 + x2) / 2 - (dy / length) * curve;
-      const controlY = (y1 + y2) / 2 + (dx / length) * curve;
-      const path = `M ${x1} ${y1} Q ${controlX} ${controlY} ${x2} ${y2}`;
-      const underlay = document.createElementNS(ns, "path");
-      underlay.setAttribute("d", path);
-      underlay.setAttribute("class", "trail-underlay");
-      edgesGroup.append(underlay);
-      const line = document.createElementNS(ns, "path");
-      line.setAttribute("d", path);
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", x1); line.setAttribute("y1", y1);
+      line.setAttribute("x2", x2); line.setAttribute("y2", y2);
       const isSelectedRoute = currentRoutes?.selectedPath?.some((id, pathIndex, route) =>
         pathIndex < route.length - 1 &&
         ((id === trail.source && route[pathIndex + 1] === trail.destination) ||
@@ -560,8 +599,8 @@ function initializeVenueRescue(data) {
       line.append(edgeTitle);
       edgesGroup.append(line);
       const label = document.createElementNS(ns, "text");
-      label.setAttribute("x", (x1 + 2 * controlX + x2) / 4);
-      label.setAttribute("y", (y1 + 2 * controlY + y2) / 4 - 5);
+      label.setAttribute("x", (x1 + x2) / 2);
+      label.setAttribute("y", (y1 + y2) / 2 - 5);
       label.setAttribute("class", `edge-label${isSelectedRoute ? " edge-label-route" : ""}`);
       label.setAttribute("text-anchor", "middle");
       label.textContent = `${formatDistance(trail.distance)} m`;
@@ -587,26 +626,22 @@ function initializeVenueRescue(data) {
       const title = document.createElementNS(ns, "title");
       title.textContent = `${location.name} · ${location.location_id}`;
       const circle = document.createElementNS(ns, "circle");
-      circle.setAttribute("r", "17");
+      circle.setAttribute("r", "15");
       circle.setAttribute("class", "node-circle");
-      const iconBadge = document.createElementNS(ns, "circle");
-      iconBadge.setAttribute("cx", "14");
-      iconBadge.setAttribute("cy", "-14");
-      iconBadge.setAttribute("r", "9");
-      iconBadge.setAttribute("class", "node-icon-badge");
       const icon = document.createElementNS(ns, "text");
-      icon.setAttribute("x", "14");
-      icon.setAttribute("y", "-14");
+      icon.setAttribute("x", "0");
+      icon.setAttribute("y", "0");
       icon.setAttribute("class", "node-category-icon");
       icon.textContent = CATEGORY_ICONS[location.type] || "•";
       const id = document.createElementNS(ns, "text");
       id.setAttribute("class", "node-id");
+      id.setAttribute("y", "28");
       id.textContent = location.location_id;
       const name = document.createElementNS(ns, "text");
       name.setAttribute("class", "node-name");
-      name.setAttribute("y", "30");
+      name.setAttribute("y", "43");
       name.textContent = location.name;
-      group.append(title, circle, iconBadge, icon, id, name);
+      group.append(title, circle, icon, id, name);
       group.addEventListener("click", () => {
         showLocationDetails(location);
         renderGraph();
@@ -844,10 +879,12 @@ function initializeVenueRescue(data) {
     }
   });
   byId("find-route").addEventListener("click", findRoute);
+  byId("clear-route").addEventListener("click", clearRouteSelections);
   byId("lost-button").addEventListener("click", helpWhenLost);
   byId("location-close").addEventListener("click", () => {
     selectedLocationId = null;
     byId("location-details").hidden = true;
+    byId("map-layout").classList.remove("details-open");
     renderGraph();
   });
   byId("location-use-start").addEventListener("click", () => {
@@ -894,6 +931,7 @@ function initializeVenueRescue(data) {
   byId("run-linear").addEventListener("click", () => runExactSearch("linear"));
   byId("run-binary").addEventListener("click", () => runExactSearch("binary"));
 
+  renderCategoryLegend();
   renderQuickDestinations();
   renderTrailSelect();
   renderGraph();

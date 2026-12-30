@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Guest Registration — illustration</title><desc>A guest check-in counter with a guest list and flowers, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f5ece3"/><path d="M0 270h640v90H0z" fill="#e9ddd0"/>
+  <rect x="107" y="92" width="426" height="178" rx="16" fill="#fffaf2" stroke="#d7c5b5" stroke-width="5"/>
+  <path d="M133 226h374l-20 66H153z" fill="#8b4a5b"/><rect x="169" y="201" width="303" height="26" rx="8" fill="#b1844b"/>
+  <rect x="264" y="117" width="112" height="92" rx="8" fill="#f1e5d7"/><path d="M280 140h79m-79 17h67m-67 17h55" stroke="#957a69" stroke-width="6" stroke-linecap="round"/>
+  <path d="M167 201v-42h66l21 42" fill="#fffaf2" stroke="#cdb9a8" stroke-width="4"/>
+  <g fill="#bb7185"><circle cx="462" cy="150" r="18"/><circle cx="487" cy="137" r="15"/><circle cx="493" cy="167" r="14"/></g>
+  <path d="M475 181v21m-24 0h48" stroke="#69836b" stroke-width="7" stroke-linecap="round"/>
+</svg>

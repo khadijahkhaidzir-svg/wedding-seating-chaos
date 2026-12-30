@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Emergency Exit B — illustration</title><desc>A second clearly marked emergency exit with an outward route, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#eef0e8"/><path d="M0 285h640v75H0z" fill="#dfded1"/>
+  <rect x="168" y="62" width="304" height="226" rx="14" fill="#fffaf2" stroke="#b9c5b0" stroke-width="6"/>
+  <path d="M256 288V112h128v176" fill="#8aa08a" stroke="#fffaf2" stroke-width="7"/>
+  <path d="M282 199h72m-24-24 24 24-24 24" fill="none" stroke="#fffaf2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="268" y="73" width="104" height="30" rx="7" fill="#a33c45"/><path d="M289 88h62" stroke="#fffaf2" stroke-width="5"/>
+  <circle cx="355" cy="207" r="6" fill="#f5d785"/><path d="M151 287h338" stroke="#b1844b" stroke-width="5" stroke-dasharray="12 10"/>
+</svg>

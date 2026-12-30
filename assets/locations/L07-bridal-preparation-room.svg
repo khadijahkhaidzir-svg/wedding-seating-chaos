@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Bridal Preparation Room — illustration</title><desc>A bridal getting-ready room with a vanity, mirror, dress form and flowers, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f6e9ec"/><path d="M0 276h640v84H0z" fill="#e8d8d7"/>
+  <rect x="112" y="53" width="160" height="147" rx="70" fill="#fffaf2" stroke="#c996a3" stroke-width="8"/><path d="M192 61v130" stroke="#e4c4ca" stroke-width="4"/>
+  <path d="M93 233h206l-17 28H110z" fill="#8b5260"/><path d="M123 205h147v29H123z" fill="#b1844b"/>
+  <path d="M395 103h70v56h-70z" fill="#d7e5e0" stroke="#fffaf2" stroke-width="8"/><path d="M430 160v35m-31 0h62" stroke="#9b806d" stroke-width="6"/>
+  <path d="M380 257q50-64 100 0l-12 30h-77z" fill="#fffaf2" stroke="#c996a3" stroke-width="4"/><path d="M430 196v18m-20-1h40m-35 0-24 48m54-48 24 48" stroke="#b1844b" stroke-width="4"/>
+  <g fill="#c47a8c"><circle cx="333" cy="210" r="15"/><circle cx="354" cy="194" r="12"/><circle cx="363" cy="220" r="13"/></g>
+</svg>

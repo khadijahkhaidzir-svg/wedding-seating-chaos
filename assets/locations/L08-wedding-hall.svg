@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Wedding Hall — illustration</title><desc>A wedding reception hall with an arch, chandelier and rows of guest chairs, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f3eadf"/><path d="M0 279h640v81H0z" fill="#e7d8c7"/>
+  <path d="M119 279V120a201 201 0 0 1 402 0v159" fill="#fffaf2" stroke="#b1844b" stroke-width="8"/>
+  <path d="M255 279V183a65 65 0 0 1 130 0v96" fill="#f1e4d7" stroke="#8b5260" stroke-width="7"/>
+  <path d="M320 45v59m-34-1h68m-53 0-15 37m53-37 15 37" stroke="#b1844b" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#fffaf2" stroke="#a98b7f" stroke-width="4"><path d="M124 229h91v30h-91z"/><path d="M124 264h91v24h-91z"/><path d="M425 229h91v30h-91z"/><path d="M425 264h91v24h-91z"/></g>
+  <g fill="#c47a8c"><circle cx="144" cy="211" r="9"/><circle cx="193" cy="211" r="9"/><circle cx="445" cy="211" r="9"/><circle cx="494" cy="211" r="9"/></g>
+</svg>

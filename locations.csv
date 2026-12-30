@@ -1,0 +1,16 @@
+location_id,name,type,elevation,risk_level,supplies
+L01,Main Entrance,entrance,100,1,10
+L02,Guest Registration,reception,150,2,8
+L03,Emergency Exit A,exit,200,2,5
+L04,Main Lobby,lobby,220,3,6
+L05,Reception Area,reception,180,1,12
+L06,Dining Area,dining,310,3,4
+L07,Bridal Preparation Room,preparation,260,2,9
+L08,Wedding Hall,hall,290,2,15
+L09,Guest Table Area,dining,330,4,3
+L10,Main Kitchen,kitchen,380,4,2
+L11,Service Corridor,corridor,400,4,5
+L12,Groom Preparation Room,preparation,540,2,14
+L13,Catering Storage,storage,430,3,7
+L14,Emergency Exit B,exit,460,2,11
+L15,Storage Room,storage,500,5,1

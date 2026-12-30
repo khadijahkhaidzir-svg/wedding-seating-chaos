@@ -19,9 +19,14 @@ supplied trail records:
 
 - 15 locations and all 24 declared trails are retained, including isolated
   location L15 and the originally closed L13–L14 trail.
-- Trail distances, travel times, danger scores, and statuses are unchanged.
+- Trail distances, legacy `travel_time` source values, danger scores, and
+  statuses are unchanged. The dashboard does not use the legacy time values:
+  graph edge times are derived from distance in metres at 0.6 metres per
+  second, then summed in seconds for each route.
 - Trail distance values are displayed as meters exactly as recorded (for
   example, a route may show 8.3 m); values are not converted or multiplied.
+- Walking estimates display seconds below one minute and minutes plus seconds
+  otherwise; no metre-to-kilometre conversion is applied.
 - No locations, connections, or weights are added. The supplied graph module's
   undirected adjacency-list representation and open-trails-only rule are
   reproduced in `buildGraph`.
@@ -51,8 +56,8 @@ dashboard does not invent one. The supplied dataset also uses a numeric
   an uncertain fuzzy result is never selected automatically.
 - Searchable start and destination selection, quick destinations, and
   guest-friendly route steps.
-- BFS fewest-connections and Dijkstra shortest-distance comparison, route
-  length, travel-time sum, connection count, and an interactive SVG graph.
+- BFS fewest-connections and Dijkstra route comparison, route length, estimated
+  walking time, connection count, and an interactive SVG graph.
 - Live trail opening/closing, graph rebuild, route recalculation, and reset to
   the supplied statuses. Closed edges are visible and excluded from routing.
 - An illustrated venue floor plan sits behind the interactive trail network.

@@ -27,10 +27,23 @@ const NODE_POSITIONS = {
 };
 
 const QUICK_DESTINATIONS = ["L03", "L14", "L06", "L09", "L08", "L07", "L12", "L01", "L02", "L10"];
+const WALKING_SPEED_METRES_PER_SECOND = 0.6;
 const CATEGORY_ICONS = {
   entrance: "↗", reception: "▤", exit: "⇱", lobby: "⌂", dining: "♧",
   preparation: "♡", hall: "✦", kitchen: "♨", corridor: "↔", storage: "▣"
 };
+
+function estimateTravelTimeSeconds(distanceMetres) {
+  return Number(distanceMetres) / WALKING_SPEED_METRES_PER_SECOND;
+}
+
+function formatWalkingTime(seconds) {
+  const roundedSeconds = Math.round(seconds);
+  if (roundedSeconds < 60) return `${roundedSeconds} sec`;
+  const minutes = Math.floor(roundedSeconds / 60);
+  const remainingSeconds = roundedSeconds % 60;
+  return `${minutes} min ${remainingSeconds} sec`;
+}
 
 function normalizeText(value) {
   return String(value ?? "").toLocaleLowerCase().normalize("NFD")
@@ -113,7 +126,7 @@ function buildGraph(locations, trails) {
     if (String(status).toLowerCase() !== "open") continue;
     const edge = {
       distance: Number(trail.distance),
-      travel_time: Number(trail.travel_time),
+      travel_time: estimateTravelTimeSeconds(trail.distance),
       danger_score: Number(trail.danger_score)
     };
     graph[source][destination] = edge;
@@ -314,7 +327,8 @@ function binarySearch(sortedRecords, key, target) {
 }
 
 const API = {
-  normalizeText, canonicalId, editDistance, searchLocations, buildGraph,
+  normalizeText, canonicalId, editDistance, searchLocations,
+  estimateTravelTimeSeconds, formatWalkingTime, buildGraph,
   updateTrailStatus, dfs, bfsShortestPath, dijkstra, pathCost,
   insertionSort, mergeSort, linearSearch, binarySearch
 };
@@ -678,7 +692,7 @@ function initializeVenueRescue(data) {
     if (!currentRoutes) return;
     const path = currentRoutes.selectedPath;
     const distanceMeters = formatDistance(pathCost(graph, path, "distance"));
-    const minutes = pathCost(graph, path, "travel_time");
+    const travelTimeSeconds = pathCost(graph, path, "travel_time");
     const names = path.map(id => locationById(id).name);
     const list = document.createElement("ol");
     list.className = "instruction-list";
@@ -709,7 +723,7 @@ function initializeVenueRescue(data) {
     metrics.className = "route-metrics";
     const metricItems = [
       [distanceMeters, "meters total"],
-      [`${formatNumber(minutes)} min`, "estimated walk"],
+      [formatWalkingTime(travelTimeSeconds), "estimated walk"],
       [String(path.length - 1), "connections"]
     ];
     metricItems.forEach(([value, label]) => {
@@ -746,12 +760,18 @@ function initializeVenueRescue(data) {
     }
     currentRoutes = { distance: shortestDistance.path, fewest: fewestPath };
     currentRoutes.selectedPath = activeMode === "fewest" ? fewestPath : shortestDistance.path;
-    const costUnits = { distance: "m", travel_time: "min", danger_score: "score" };
+    const shortestWalkingTime = shortestDistance.path.length
+      ? formatWalkingTime(pathCost(graph, shortestDistance.path, "travel_time"))
+      : "";
+    const costUnits = { distance: "m", danger_score: "score" };
+    const shortestCost = weight === "travel_time"
+      ? formatWalkingTime(shortestDistance.cost)
+      : `${formatNumber(shortestDistance.cost)} ${costUnits[weight]}`;
     byId("distance-path").textContent = shortestDistance.path.length
-      ? `${formatPath(shortestDistance.path)} · ${formatNumber(shortestDistance.cost)} ${costUnits[weight]}`
+      ? `${formatPath(shortestDistance.path)} · ${shortestCost}${weight === "travel_time" ? "" : ` · ${shortestWalkingTime} estimated walk`}`
       : "No route available.";
     byId("fewest-path").textContent = fewestPath.length
-      ? `${formatPath(fewestPath)} · ${fewestPath.length - 1} connections`
+      ? `${formatPath(fewestPath)} · ${fewestPath.length - 1} connections · ${formatWalkingTime(pathCost(graph, fewestPath, "travel_time"))} estimated walk`
       : "No route available.";
     document.querySelectorAll(".choose-route").forEach(button => {
       button.disabled = button.dataset.route === "distance" ? !shortestDistance.path.length : !fewestPath.length;
@@ -762,8 +782,8 @@ function initializeVenueRescue(data) {
     if (announce) byId("form-message").textContent = "Route ready. Follow the step-by-step directions below.";
     const dfsResult = dfs(graph, selectedStart);
     byId("algorithm-output").textContent =
-      `BFS (fewest edges): ${fewestPath.length ? `${fewestPath.length - 1} connections · ${formatPath(fewestPath)}` : "unreachable"}\n` +
-      `Dijkstra (${weight.replace("_", " ")}): ${shortestDistance.path.length ? `${formatNumber(shortestDistance.cost)} ${costUnits[weight]} · ${formatPath(shortestDistance.path)}` : "unreachable"}\n` +
+      `BFS (fewest edges): ${fewestPath.length ? `${fewestPath.length - 1} connections · ${formatPath(fewestPath)} · ${formatWalkingTime(pathCost(graph, fewestPath, "travel_time"))} estimated walk` : "unreachable"}\n` +
+      `Dijkstra (${weight.replace("_", " ")}): ${shortestDistance.path.length ? `${shortestCost} · ${formatPath(shortestDistance.path)}${weight === "travel_time" ? "" : ` · ${shortestWalkingTime} estimated walk`}` : "unreachable"}\n` +
       `DFS from ${selectedStart}: ${dfsResult.join(" → ")}`;
     renderSelectedRoute();
   }

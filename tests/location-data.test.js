@@ -5,6 +5,7 @@ const test = require("node:test");
 const data = require("../data.js");
 const {
   binarySearch, bfsShortestPath, buildGraph, dfs, dijkstra,
+  estimateTravelTimeSeconds, formatWalkingTime, pathCost,
   insertionSort, linearSearch, mergeSort, searchLocations
 } = require("../script.js");
 
@@ -65,4 +66,47 @@ test("existing graph, sort, and exact-search algorithms remain available", () =>
   assert.deepEqual(insertionSorted, mergeSorted);
   assert.deepEqual(linearSearch(data.locations, "name", "Wedding Hall").map(location => location.location_id), ["L08"]);
   assert.deepEqual(binarySearch(mergeSort(data.locations, "name"), "name", "Wedding Hall").map(location => location.location_id), ["L08"]);
+});
+
+test("walking time is derived from metre distances and displayed in seconds", () => {
+  assert.equal(estimateTravelTimeSeconds(12.1), 12.1 / 0.6);
+  assert.equal(formatWalkingTime(12.1 / 0.6), "20 sec");
+  assert.equal(formatWalkingTime(59), "59 sec");
+  assert.equal(formatWalkingTime(60), "1 min 0 sec");
+  assert.equal(formatWalkingTime(100 / 0.6), "2 min 47 sec");
+
+  const locations = ["A", "B", "C"].map(location_id => ({ location_id }));
+  const trails = [
+    { source: "A", destination: "B", distance: 40, travel_time: 999, danger_score: 1, status: "open" },
+    { source: "B", destination: "C", distance: 60, travel_time: 999, danger_score: 1, status: "open" }
+  ];
+  const graph = buildGraph(locations, trails);
+  const route = dijkstra(graph, "A", "C", "travel_time");
+  assert.deepEqual(route.path, ["A", "B", "C"]);
+  assert.equal(route.cost, 100 / 0.6);
+  assert.equal(pathCost(graph, route.path, "travel_time"), 100 / 0.6);
+  assert.equal(formatWalkingTime(pathCost(graph, route.path, "travel_time")), "2 min 47 sec");
+  assert.deepEqual(trails.map(trail => trail.distance), [40, 60]);
+});
+
+test("all dashboard graph edge times use the supplied metre distance", () => {
+  const graph = buildGraph(data.locations, data.trails);
+  for (const trail of data.trails.filter(item => item.status === "open")) {
+    assert.equal(
+      graph[trail.source][trail.destination].travel_time,
+      Number(trail.distance) / 0.6,
+      `${trail.source} - ${trail.destination}`
+    );
+  }
+
+  const shortRoute = dijkstra(graph, "L01", "L02").path;
+  assert.equal(pathCost(graph, shortRoute, "distance"), 2.5);
+  assert.equal(formatWalkingTime(pathCost(graph, shortRoute, "travel_time")), "4 sec");
+
+  const hallRoute = dijkstra(graph, "L01", "L08").path;
+  assert.equal(pathCost(graph, hallRoute, "distance"), 7.6);
+  assert.equal(formatWalkingTime(pathCost(graph, hallRoute, "travel_time")), "13 sec");
+
+  const exitRoute = bfsShortestPath(graph, "L01", "L14");
+  assert.equal(formatWalkingTime(pathCost(graph, exitRoute, "travel_time")), "24 sec");
 });

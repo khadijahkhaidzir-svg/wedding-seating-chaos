@@ -2,33 +2,35 @@
    sorting.py and searching.py. */
 
 const VENUE_ALIASES = {
-  L04: ["main hall", "hall"],
-  L05: ["food", "dining", "meal"],
-  L06: ["bridal", "bride", "bridal room"],
-  L07: ["groom", "groom room"],
-  L08: ["food", "catering", "kitchen"],
-  L10: ["emergency", "emerg", "exit", "emergency exit"],
-  L11: ["emergency", "emerg", "exit", "emergency exit"],
-  L13: ["catering", "food"],
-  L14: ["reception"]
+  L01: ["entrance", "arrival", "gate"],
+  L02: ["registration", "check in", "check-in", "welcome"],
+  L03: ["emergency", "exit", "emergency exit"],
+  L04: ["lobby", "foyer"],
+  L05: ["reception", "welcome"],
+  L06: ["food", "meal", "dining"],
+  L07: ["bridal", "bride", "getting ready"],
+  L08: ["wedding hall", "main hall", "celebration"],
+  L09: ["tables", "seating", "guest tables", "dining"],
+  L10: ["food", "catering", "kitchen"],
+  L11: ["service", "corridor", "passage"],
+  L12: ["groom", "getting ready"],
+  L13: ["catering", "supplies", "storage"],
+  L14: ["emergency", "exit", "emergency exit"],
+  L15: ["storage", "supplies"]
 };
 
 const NODE_POSITIONS = {
-  L01: [65, 250], L02: [165, 350], L03: [215, 125], L04: [230, 245],
-  L05: [320, 350], L06: [390, 105], L07: [455, 370], L08: [465, 245],
-  L09: [570, 140], L10: [600, 255], L11: [570, 370], L12: [680, 310],
-  L13: [745, 170], L14: [825, 255], L15: [785, 75]
+  L01: [75, 265], L02: [185, 165], L03: [72, 78], L04: [300, 145],
+  L05: [405, 260], L06: [530, 165], L07: [235, 365], L08: [655, 265],
+  L09: [520, 380], L10: [795, 370], L11: [790, 175], L12: [365, 78],
+  L13: [868, 78], L14: [882, 285], L15: [84, 405]
 };
 
-const QUICK_DESTINATIONS = [
-  ["L10", "Emergency Exit A", "↗"],
-  ["L11", "Emergency Exit B", "↗"],
-  ["L05", "Dining Area", "✧"],
-  ["L13", "Catering Storage", "♧"],
-  ["L04", "Wedding Hall", "⌂"],
-  ["L06", "Bridal Preparation Room", "♡"],
-  ["L08", "Main Kitchen", "♨"]
-];
+const QUICK_DESTINATIONS = ["L03", "L14", "L06", "L09", "L08", "L07", "L12", "L01", "L02", "L10"];
+const CATEGORY_ICONS = {
+  entrance: "↗", reception: "▤", exit: "⇱", lobby: "⌂", dining: "♧",
+  preparation: "♡", hall: "✦", kitchen: "♨", corridor: "↔", storage: "▣"
+};
 
 function normalizeText(value) {
   return String(value ?? "").toLocaleLowerCase().normalize("NFD")
@@ -68,7 +70,7 @@ function searchLocations(query, locations) {
   for (const location of locations) {
     const name = normalizeText(location.name);
     const id = canonicalId(location.location_id);
-    const terms = [location.name, ...(VENUE_ALIASES[location.location_id] || [])]
+    const terms = [location.name, location.type, ...(VENUE_ALIASES[location.location_id] || [])]
       .map(normalizeText).filter(Boolean);
     let rank = Infinity;
     if (id === idQuery || name === normalized || terms.includes(normalized)) rank = 0;
@@ -76,7 +78,7 @@ function searchLocations(query, locations) {
     else if (id.includes(idQuery) || name.includes(normalized) || terms.some(term => term.includes(normalized))) rank = 2;
     else if (normalized.length >= 3) {
       const queryTokens = raw.toLocaleLowerCase().split(/[\s\W_]+/).filter(Boolean).map(normalizeText);
-      const allTokens = [location.name, ...(VENUE_ALIASES[location.location_id] || [])]
+      const allTokens = [location.name, location.type, ...(VENUE_ALIASES[location.location_id] || [])]
         .flatMap(term => term.toLocaleLowerCase().split(/[\s\W_]+/).filter(Boolean).map(normalizeText));
       const threshold = normalized.length >= 7 ? 2 : 1;
       if (queryTokens.some(token => allTokens.some(candidate => Math.abs(token.length - candidate.length) <= threshold && editDistance(token, candidate) <= threshold))) {
@@ -331,6 +333,7 @@ function initializeVenueRescue(data) {
   let graph = buildGraph(locations, trails);
   let selectedStart = null;
   let selectedDestination = null;
+  let selectedLocationId = null;
   let currentRoutes = null;
   let activeMode = "distance";
 
@@ -344,10 +347,68 @@ function initializeVenueRescue(data) {
   const formatDistance = meters => formatNumber(meters);
   const formatPath = path => path.length ? path.map(formatName).join(" → ") : "No route available.";
 
+  function locationDescription(location) {
+    const descriptions = {
+      L01: "The main arrival point for guests entering the venue.",
+      L02: "A welcome and registration point where guests check in.",
+      L03: "A designated emergency exit in the supplied venue data.",
+      L04: "The central lobby and circulation space.",
+      L05: "A reception space for welcoming guests.",
+      L06: "A dining area for guests.",
+      L07: "A dedicated bridal preparation room.",
+      L08: "The main wedding hall for the celebration.",
+      L09: "An area for guest tables and seating.",
+      L10: "The main kitchen for food preparation.",
+      L11: "A service corridor connecting venue spaces.",
+      L12: "A dedicated groom preparation room.",
+      L13: "Storage for catering supplies.",
+      L14: "A designated emergency exit in the supplied venue data.",
+      L15: "A general storage room."
+    };
+    return descriptions[location.location_id] || `${location.name} (${location.type}).`;
+  }
+
+  function showLocationDetails(location) {
+    selectedLocationId = location.location_id;
+    const panel = byId("location-details");
+    const image = byId("location-image");
+    byId("location-name").textContent = location.name;
+    byId("location-id").textContent = location.location_id;
+    byId("location-category").textContent = location.type;
+    byId("location-description").textContent = locationDescription(location);
+    const caption = byId("location-image-caption");
+    caption.textContent = "Illustration · not a real venue photograph.";
+    image.dataset.fallbackApplied = "";
+    image.alt = `Illustration of ${location.name}`;
+    image.onerror = () => {
+      if (image.dataset.fallbackApplied === "true") return;
+      image.dataset.fallbackApplied = "true";
+      image.src = "assets/locations/placeholder.svg";
+      image.alt = `Illustrative placeholder for ${location.name}; no photograph is available`;
+      caption.textContent = "Illustrative fallback · no photograph available.";
+    };
+    image.src = location.image_path || "assets/locations/placeholder.svg";
+
+    const metadata = byId("location-metadata");
+    metadata.replaceChildren();
+    [["Elevation", location.elevation], ["Risk level", location.risk_level], ["Supplies", location.supplies]]
+      .forEach(([label, value]) => {
+        const item = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const detail = document.createElement("dd");
+        detail.textContent = String(value);
+        item.append(term, detail);
+        metadata.append(item);
+      });
+    panel.hidden = false;
+  }
+
   function chooseLocation(which, location, inputElement, suggestionsElement) {
     const isStart = which === "start";
     if (isStart) selectedStart = location.location_id;
     else selectedDestination = location.location_id;
+    showLocationDetails(location);
     inputElement.value = `${location.name} (${location.location_id})`;
     inputElement.dataset.selectedId = location.location_id;
     suggestionsElement.hidden = true;
@@ -417,20 +478,20 @@ function initializeVenueRescue(data) {
   function renderQuickDestinations() {
     const container = byId("quick-destinations");
     container.replaceChildren();
-    for (const [id, label, icon] of QUICK_DESTINATIONS) {
+    for (const id of QUICK_DESTINATIONS) {
       const location = locationById(id);
       if (!location) continue;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "quick-destination";
+      button.className = `quick-destination category-${location.type}`;
       button.setAttribute("aria-label", `Set destination to ${location.name}, ${id}`);
       const glyph = document.createElement("span");
       glyph.className = "quick-icon";
       glyph.setAttribute("aria-hidden", "true");
-      glyph.textContent = icon;
+      glyph.textContent = CATEGORY_ICONS[location.type] || "•";
       const copy = document.createElement("span");
       const title = document.createElement("strong");
-      title.textContent = label;
+      title.textContent = location.name;
       const code = document.createElement("small");
       code.textContent = id;
       copy.append(title, code);
@@ -440,23 +501,6 @@ function initializeVenueRescue(data) {
       ));
       container.append(button);
     }
-    const restroom = document.createElement("button");
-    restroom.type = "button";
-    restroom.className = "quick-destination quick-unavailable";
-    restroom.disabled = true;
-    restroom.setAttribute("aria-label", "Restroom destination unavailable; not listed in supplied venue data");
-    const icon = document.createElement("span");
-    icon.className = "quick-icon";
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = "–";
-    const copy = document.createElement("span");
-    const name = document.createElement("strong");
-    name.textContent = "Restroom";
-    const note = document.createElement("small");
-    note.textContent = "Not listed in venue data";
-    copy.append(name, note);
-    restroom.append(icon, copy);
-    container.append(restroom);
   }
 
   function renderTrailSelect() {
@@ -486,25 +530,39 @@ function initializeVenueRescue(data) {
     const ns = "http://www.w3.org/2000/svg";
     svg.replaceChildren();
     const edgesGroup = document.createElementNS(ns, "g");
-    for (const trail of trails) {
+    for (const [index, trail] of trails.entries()) {
       const [x1, y1] = NODE_POSITIONS[trail.source];
       const [x2, y2] = NODE_POSITIONS[trail.destination];
-      const line = document.createElementNS(ns, "line");
-      line.setAttribute("x1", x1); line.setAttribute("y1", y1);
-      line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const length = Math.hypot(dx, dy) || 1;
+      const curve = (index % 2 === 0 ? 1 : -1) * Math.min(24, length * 0.08);
+      const controlX = (x1 + x2) / 2 - (dy / length) * curve;
+      const controlY = (y1 + y2) / 2 + (dx / length) * curve;
+      const path = `M ${x1} ${y1} Q ${controlX} ${controlY} ${x2} ${y2}`;
+      const underlay = document.createElementNS(ns, "path");
+      underlay.setAttribute("d", path);
+      underlay.setAttribute("class", "trail-underlay");
+      edgesGroup.append(underlay);
+      const line = document.createElementNS(ns, "path");
+      line.setAttribute("d", path);
+      const isSelectedRoute = currentRoutes?.selectedPath?.some((id, pathIndex, route) =>
+        pathIndex < route.length - 1 &&
+        ((id === trail.source && route[pathIndex + 1] === trail.destination) ||
+          (id === trail.destination && route[pathIndex + 1] === trail.source)));
       let edgeClass = trail.status.toLowerCase() === "open" ? "trail-edge" : "trail-edge closed";
-      if (currentRoutes?.selectedPath?.some((id, index, path) =>
-        index < path.length - 1 &&
-        ((id === trail.source && path[index + 1] === trail.destination) ||
-          (id === trail.destination && path[index + 1] === trail.source)))) {
+      if (isSelectedRoute) {
         edgeClass += activeMode === "fewest" ? " route-fewest" : " route";
       }
       line.setAttribute("class", edgeClass);
+      const edgeTitle = document.createElementNS(ns, "title");
+      edgeTitle.textContent = `${locationById(trail.source).name} ↔ ${locationById(trail.destination).name} · ${formatDistance(trail.distance)} m · ${trail.status}`;
+      line.append(edgeTitle);
       edgesGroup.append(line);
       const label = document.createElementNS(ns, "text");
-      label.setAttribute("x", (x1 + x2) / 2);
-      label.setAttribute("y", (y1 + y2) / 2 - 5);
-      label.setAttribute("class", "edge-label");
+      label.setAttribute("x", (x1 + 2 * controlX + x2) / 4);
+      label.setAttribute("y", (y1 + 2 * controlY + y2) / 4 - 5);
+      label.setAttribute("class", `edge-label${isSelectedRoute ? " edge-label-route" : ""}`);
       label.setAttribute("text-anchor", "middle");
       label.textContent = `${formatDistance(trail.distance)} m`;
       edgesGroup.append(label);
@@ -512,19 +570,35 @@ function initializeVenueRescue(data) {
     svg.append(edgesGroup);
 
     for (const location of locations) {
-      const [x, y] = NODE_POSITIONS[location.location_id];
+      const position = NODE_POSITIONS[location.location_id];
+      if (!position) throw new Error(`Map position is missing for ${location.location_id}.`);
+      const [x, y] = position;
       const group = document.createElementNS(ns, "g");
       const isStart = location.location_id === selectedStart;
       const isDestination = location.location_id === selectedDestination;
       const onRoute = currentRoutes?.selectedPath?.includes(location.location_id);
-      group.setAttribute("class", `location-node${isStart ? " node-start" : ""}${isDestination ? " node-destination" : ""}${onRoute && !isStart && !isDestination ? " node-on-route" : ""}`);
+      const isSelected = location.location_id === selectedLocationId;
+      group.setAttribute("class", `location-node${isStart ? " node-start" : ""}${isDestination ? " node-destination" : ""}${onRoute && !isStart && !isDestination ? " node-on-route" : ""}${isSelected ? " node-selected" : ""}`);
+      group.setAttribute("data-type", location.type);
       group.setAttribute("transform", `translate(${x} ${y})`);
       group.setAttribute("tabindex", "0");
       group.setAttribute("role", "button");
-      group.setAttribute("aria-label", `${location.name}, ${location.location_id}. Press Enter to set as your current location.`);
+      group.setAttribute("aria-label", `${location.name}, ${location.location_id}, category ${location.type}. View location details.`);
+      const title = document.createElementNS(ns, "title");
+      title.textContent = `${location.name} · ${location.location_id}`;
       const circle = document.createElementNS(ns, "circle");
       circle.setAttribute("r", "17");
       circle.setAttribute("class", "node-circle");
+      const iconBadge = document.createElementNS(ns, "circle");
+      iconBadge.setAttribute("cx", "14");
+      iconBadge.setAttribute("cy", "-14");
+      iconBadge.setAttribute("r", "9");
+      iconBadge.setAttribute("class", "node-icon-badge");
+      const icon = document.createElementNS(ns, "text");
+      icon.setAttribute("x", "14");
+      icon.setAttribute("y", "-14");
+      icon.setAttribute("class", "node-category-icon");
+      icon.textContent = CATEGORY_ICONS[location.type] || "•";
       const id = document.createElementNS(ns, "text");
       id.setAttribute("class", "node-id");
       id.textContent = location.location_id;
@@ -532,10 +606,12 @@ function initializeVenueRescue(data) {
       name.setAttribute("class", "node-name");
       name.setAttribute("y", "30");
       name.textContent = location.name;
-      group.append(circle, id, name);
-      group.addEventListener("click", () => chooseLocation(
-        "start", location, byId("start-search"), byId("start-suggestions")
-      ));
+      group.append(title, circle, iconBadge, icon, id, name);
+      group.addEventListener("click", () => {
+        showLocationDetails(location);
+        renderGraph();
+        byId("location-details").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
       group.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -769,6 +845,19 @@ function initializeVenueRescue(data) {
   });
   byId("find-route").addEventListener("click", findRoute);
   byId("lost-button").addEventListener("click", helpWhenLost);
+  byId("location-close").addEventListener("click", () => {
+    selectedLocationId = null;
+    byId("location-details").hidden = true;
+    renderGraph();
+  });
+  byId("location-use-start").addEventListener("click", () => {
+    const location = locationById(selectedLocationId);
+    if (location) chooseLocation("start", location, byId("start-search"), byId("start-suggestions"));
+  });
+  byId("location-use-destination").addEventListener("click", () => {
+    const location = locationById(selectedLocationId);
+    if (location) chooseLocation("destination", location, byId("destination-search"), byId("destination-suggestions"));
+  });
   document.querySelectorAll(".choose-route").forEach(button => button.addEventListener("click", () => {
     activeMode = button.dataset.route;
     document.querySelector(`input[name="route-mode"][value="${activeMode}"]`).checked = true;

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Illustrative placeholder</title><desc>A neutral illustration placeholder. This is not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f4ecdf"/><rect x="60" y="48" width="520" height="264" rx="20" fill="#fffaf2" stroke="#d7c8b6" stroke-width="6"/>
+  <path d="M141 248 240 145l67 70 53-55 132 88" fill="#e8d8c7" stroke="#b1844b" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="425" cy="112" r="26" fill="#c47a8c"/><text x="320" y="294" text-anchor="middle" fill="#6b5252" font-family="Arial,sans-serif" font-size="19">Illustration placeholder · not a photograph</text>
+</svg>

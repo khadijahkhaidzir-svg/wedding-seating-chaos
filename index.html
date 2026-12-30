@@ -94,10 +94,28 @@
           <span><i class="legend-dot destination-dot"></i>Destination</span>
         </div>
       </div>
-      <p class="map-help">Tap a location to use it as your current place. Trail labels show distance in meters.</p>
+      <p class="map-help">Select a marker to see its illustrated location guide. Set a route start or destination from the details panel. Hover over a trail or calculate a route to see distance labels.</p>
       <div class="map-scroll">
-        <svg id="venue-graph" class="venue-graph" viewBox="0 0 940 475" role="img" aria-label="Interactive map showing all venue locations and connecting trails"></svg>
+        <svg id="venue-graph" class="venue-graph" viewBox="0 0 940 475" role="img" aria-label="Illustrated wedding venue plan with clickable locations and connecting trails"></svg>
       </div>
+      <aside class="location-details card" id="location-details" aria-labelledby="location-name" hidden>
+        <button class="location-close" id="location-close" type="button" aria-label="Close location details">×</button>
+        <figure class="location-visual">
+          <img id="location-image" src="assets/locations/placeholder.svg" alt="" width="640" height="360" loading="lazy">
+          <figcaption id="location-image-caption">Illustration · not a real venue photograph.</figcaption>
+        </figure>
+        <div class="location-copy">
+          <p class="location-category" id="location-category"></p>
+          <h3 id="location-name"></h3>
+          <p class="location-code" id="location-id"></p>
+          <p class="location-description" id="location-description"></p>
+          <dl class="location-metadata" id="location-metadata"></dl>
+          <div class="location-actions">
+            <button class="button button-secondary" id="location-use-start" type="button">Set as starting point</button>
+            <button class="button button-primary" id="location-use-destination" type="button">Set as destination</button>
+          </div>
+        </div>
+      </aside>
       <div class="trail-controls">
         <div class="trail-control-copy"><strong>Trail status</strong><span>Changes recalculate your route immediately.</span></div>
         <label for="trail-select" class="visually-hidden">Select a trail to update</label>

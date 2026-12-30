@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Dining Area — illustration</title><desc>Wedding dining tables set with plates and floral centerpieces, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f4ecdf"/><path d="M0 275h640v85H0z" fill="#e6d8c7"/>
+  <path d="M99 104h442" stroke="#d5c4b1" stroke-width="5"/><path d="M172 104v44m148-44v44m148-44v44" stroke="#b1844b" stroke-width="4"/>
+  <g><ellipse cx="185" cy="217" rx="93" ry="37" fill="#fffaf2" stroke="#b1844b" stroke-width="5"/><path d="M185 253v39m-48 0h96" stroke="#8d6e5d" stroke-width="8" stroke-linecap="round"/><circle cx="185" cy="211" r="19" fill="#e7d8c5" stroke="#9c8271" stroke-width="3"/><path d="M125 204v25m120-25v25" stroke="#b1844b" stroke-width="5"/></g>
+  <g><ellipse cx="455" cy="217" rx="93" ry="37" fill="#fffaf2" stroke="#b1844b" stroke-width="5"/><path d="M455 253v39m-48 0h96" stroke="#8d6e5d" stroke-width="8" stroke-linecap="round"/><circle cx="455" cy="211" r="19" fill="#e7d8c5" stroke="#9c8271" stroke-width="3"/><path d="M395 204v25m120-25v25" stroke="#b1844b" stroke-width="5"/></g>
+  <g fill="#b96f82"><circle cx="179" cy="185" r="11"/><circle cx="191" cy="179" r="9"/><circle cx="449" cy="185" r="11"/><circle cx="461" cy="179" r="9"/></g>
+</svg>

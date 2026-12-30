@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Storage Room — illustration</title><desc>A tidy storage room with labeled bins and shelving, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f0e9df"/><path d="M0 280h640v80H0z" fill="#dfd2c2"/>
+  <path d="M117 65v226m203-226v226m203-226v226M101 112h438M101 188h438M101 264h438" stroke="#8e7359" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#d7c2a5" stroke="#9d8060" stroke-width="4"><rect x="133" y="76" width="72" height="30" rx="5"/><rect x="221" y="75" width="67" height="31" rx="5"/><rect x="340" y="73" width="73" height="33" rx="5"/><rect x="431" y="77" width="82" height="29" rx="5"/></g>
+  <g fill="#b8c5b3" stroke="#72846e" stroke-width="4"><rect x="133" y="132" width="72" height="49" rx="7"/><rect x="221" y="130" width="67" height="51" rx="7"/><rect x="340" y="132" width="73" height="49" rx="7"/><rect x="431" y="130" width="82" height="51" rx="7"/></g>
+  <g fill="#fffaf2"><rect x="153" y="146" width="31" height="17" rx="4"/><rect x="241" y="145" width="27" height="17" rx="4"/><rect x="360" y="146" width="31" height="17" rx="4"/><rect x="456" y="145" width="32" height="17" rx="4"/></g>
+  <path d="M142 221h59m89 0h59m90 0h59" stroke="#b1844b" stroke-width="9" stroke-linecap="round"/>
+</svg>

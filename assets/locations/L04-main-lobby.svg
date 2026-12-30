@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Main Lobby — illustration</title><desc>A calm venue lobby with a rug, seating, window and plant, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f2e9df"/><path d="M0 270h640v90H0z" fill="#dfd0bf"/>
+  <rect x="251" y="45" width="146" height="126" rx="8" fill="#d9e6e2" stroke="#fffaf2" stroke-width="12"/><path d="M324 51v114m-67-56h133" stroke="#fffaf2" stroke-width="7"/>
+  <ellipse cx="325" cy="278" rx="190" ry="49" fill="#e6d4c7"/><ellipse cx="325" cy="278" rx="130" ry="31" fill="#f7f0e8"/>
+  <path d="M80 209h164v64H80z" rx="16" fill="#8b5260"/><path d="M100 183h125q20 0 20 22v25H80v-25q0-22 20-22Z" fill="#a66a78"/>
+  <path d="M425 216h111v54H425z" fill="#bd9a71"/><path d="M441 195h80v26h-80z" fill="#d2b48e"/>
+  <path d="M555 248v-91m-27 36q-11-33 17-39m13 21q27-31 37-8m-30 38q18-26 40-13" fill="none" stroke="#69836b" stroke-width="9" stroke-linecap="round"/>
+</svg>

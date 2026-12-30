@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Main Entrance — illustration</title><desc>A welcoming arched wedding entrance with doors and flowers, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f4e9dc"/><path d="M0 276h640v84H0z" fill="#e8d8c5"/>
+  <path d="M150 282V135a170 170 0 0 1 340 0v147" fill="#fffaf2" stroke="#865362" stroke-width="10"/>
+  <path d="M214 282V148a106 106 0 0 1 212 0v134" fill="#7b3043"/><path d="M222 282V150a98 98 0 0 1 196 0v132" fill="#f4e9dc"/>
+  <path d="M320 156v126" stroke="#b1844b" stroke-width="5"/><circle cx="305" cy="220" r="5" fill="#b1844b"/><circle cx="335" cy="220" r="5" fill="#b1844b"/>
+  <path d="M127 133q46-61 93-54m200 0q47-7 93 54" fill="none" stroke="#69836b" stroke-width="13"/>
+  <g fill="#b96f82"><circle cx="157" cy="101" r="17"/><circle cx="197" cy="78" r="15"/><circle cx="443" cy="78" r="15"/><circle cx="483" cy="101" r="17"/></g>
+  <g fill="#fffaf2"><circle cx="176" cy="112" r="9"/><circle cx="464" cy="112" r="9"/></g>
+</svg>

@@ -1,18 +1,21 @@
 # Venue Rescue — Wedding Seating Chaos
 
 A static, responsive venue navigation dashboard built from the supplied Python
-project and its `locations.csv` / `trails.csv`. It runs locally or on GitHub
+project and its `locations.csv` / `trails.csv`. `locations.csv` is the current
+source of truth for every displayed location. It runs locally or on GitHub
 Pages without a backend, API key, package install, or build step.
 
 ## Run it
 
 Open `index.html` in a modern browser. For a local HTTP server, run
 `python -m http.server` in this folder and visit `http://localhost:8000`.
-Publish these five files from a GitHub Pages branch or folder to host it.
+Publish the project folder, including `assets/locations/`, to host it on
+GitHub Pages; all image URLs are relative.
 
 ## Preserving the supplied project
 
-`data.js` is a typed, browser-ready copy of the supplied CSV records:
+`data.js` is a typed, browser-ready copy of `locations.csv` and retains the
+supplied trail records:
 
 - 15 locations and all 24 declared trails are retained, including isolated
   location L15 and the originally closed L13–L14 trail.
@@ -25,13 +28,16 @@ Publish these five files from a GitHub Pages branch or folder to host it.
 - DFS, BFS, Dijkstra, path-cost, insertion sort, merge sort, linear search, and
   binary search in `script.js` follow the corresponding supplied Python
   implementations. Dijkstra uses the same three criteria and a binary
-  min-heap. The venue map uses the node layout in the supplied Tkinter GUI.
+  min-heap. The venue map is a floor-plan-inspired illustration, not a
+  measured architectural plan.
+- Every CSV location has an individual, locally stored vector illustration.
+  Illustrations are explicitly labeled as artwork, not real venue photographs.
+- Map markers are category-coded and open location details; route starts,
+  destinations, and chosen paths remain highlighted on the floor-plan map.
 
-The uploaded dataset does not contain a restroom/washroom location. The UI
-therefore shows a clearly disabled restroom shortcut rather than inventing a
-destination. Food locations and both emergency exits are available as quick
-destinations. The supplied dataset also
-uses a numeric `supplies` column, so that original value is preserved.
+The updated location CSV does not contain a restroom/washroom location, so the
+dashboard does not invent one. The supplied dataset also uses a numeric
+`supplies` column, which is preserved.
 
 ## Features
 
@@ -44,8 +50,8 @@ uses a numeric `supplies` column, so that original value is preserved.
   length, travel-time sum, connection count, and an interactive SVG graph.
 - Live trail opening/closing, graph rebuild, route recalculation, and reset to
   the supplied statuses. Closed edges are visible and excluded from routing.
-- A decorative illustrated map backdrop sits behind the interactive graph;
-  only the graph nodes and edges represent the supplied venue data.
+- An illustrated venue floor plan sits behind the interactive trail network.
+  Trails come from the supplied trail data; the floor plan is decorative.
 - DFS traversal, insertion/merge sort demonstrations, and exact
   linear/binary-search demonstrations.
 
@@ -54,3 +60,5 @@ application, while this browser dashboard is an additional interface. Keep the
 original Python modules intact if they are required for the course checker.
 Record this AI-assisted adaptation in the team's `expedition_log.md`, as the
 project brief requires.
+
+Run the focused location-data checks with `node --test tests/location-data.test.js`.

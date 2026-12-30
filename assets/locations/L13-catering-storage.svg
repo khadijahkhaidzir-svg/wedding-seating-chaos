@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Catering Storage — illustration</title><desc>Organized catering storage shelves with boxes, trays and serving supplies, illustrated and not a photograph.</desc>
+  <rect width="640" height="360" rx="24" fill="#f1ebe2"/><path d="M0 280h640v80H0z" fill="#e1d5c7"/>
+  <path d="M112 69v219m209-219v219m208-219v219M99 132h442M99 206h442M99 279h442" stroke="#927255" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#d8b98f" stroke="#9d765c" stroke-width="4"><rect x="132" y="87" width="72" height="39" rx="5"/><rect x="222" y="91" width="73" height="35" rx="5"/><rect x="343" y="83" width="75" height="45" rx="5"/><rect x="434" y="92" width="81" height="36" rx="5"/></g>
+  <g fill="#fffaf2" stroke="#b1844b" stroke-width="4"><path d="M135 158h62v40h-62z"/><path d="M226 154h69v44h-69z"/><path d="M349 158h61v40h-61z"/><path d="M438 154h72v44h-72z"/></g>
+  <g fill="#b96f82"><circle cx="165" cy="177" r="7"/><circle cx="260" cy="175" r="7"/><circle cx="379" cy="177" r="7"/><circle cx="474" cy="175" r="7"/></g>
+  <path d="M125 235h80m118 0h80m118 0h80" stroke="#8b5260" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,21 +1,21 @@
-/* Exact location and trail records from the supplied CSV files. */
+/* Location records mirror locations.csv; trails remain from the supplied trail data. */
 const VENUE_DATA = {
   locations: [
-    { location_id: "L01", name: "Main Entrance", type: "entrance", elevation: 100, risk_level: 1, supplies: 10 },
-    { location_id: "L02", name: "Guest Registration", type: "checkpoint", elevation: 150, risk_level: 2, supplies: 8 },
-    { location_id: "L03", name: "Main Lobby", type: "junction", elevation: 200, risk_level: 2, supplies: 5 },
-    { location_id: "L04", name: "Wedding Hall", type: "landmark", elevation: 220, risk_level: 3, supplies: 6 },
-    { location_id: "L05", name: "Dining Area", type: "camp", elevation: 180, risk_level: 1, supplies: 12 },
-    { location_id: "L06", name: "Bridal Preparation Room", type: "lookout", elevation: 310, risk_level: 3, supplies: 4 },
-    { location_id: "L07", name: "Groom Preparation Room", type: "clearing", elevation: 260, risk_level: 2, supplies: 9 },
-    { location_id: "L08", name: "Main Kitchen", type: "water", elevation: 290, risk_level: 2, supplies: 15 },
-    { location_id: "L09", name: "Service Corridor", type: "pass", elevation: 330, risk_level: 4, supplies: 3 },
-    { location_id: "L10", name: "Emergency Exit A", type: "peak", elevation: 380, risk_level: 4, supplies: 2 },
-    { location_id: "L11", name: "Emergency Exit B", type: "ridge", elevation: 400, risk_level: 4, supplies: 5 },
-    { location_id: "L12", name: "Guest Table Area", type: "water", elevation: 540, risk_level: 2, supplies: 14 },
-    { location_id: "L13", name: "Catering Storage", type: "landmark", elevation: 430, risk_level: 3, supplies: 7 },
-    { location_id: "L14", name: "Reception Area", type: "camp", elevation: 460, risk_level: 2, supplies: 11 },
-    { location_id: "L15", name: "Storage Room", type: "cave", elevation: 500, risk_level: 5, supplies: 1 }
+    { location_id: "L01", name: "Main Entrance", type: "entrance", elevation: 100, risk_level: 1, supplies: 10, image_path: "assets/locations/L01-main-entrance.svg" },
+    { location_id: "L02", name: "Guest Registration", type: "reception", elevation: 150, risk_level: 2, supplies: 8, image_path: "assets/locations/L02-guest-registration.svg" },
+    { location_id: "L03", name: "Emergency Exit A", type: "exit", elevation: 200, risk_level: 2, supplies: 5, image_path: "assets/locations/L03-emergency-exit-a.svg" },
+    { location_id: "L04", name: "Main Lobby", type: "lobby", elevation: 220, risk_level: 3, supplies: 6, image_path: "assets/locations/L04-main-lobby.svg" },
+    { location_id: "L05", name: "Reception Area", type: "reception", elevation: 180, risk_level: 1, supplies: 12, image_path: "assets/locations/L05-reception-area.svg" },
+    { location_id: "L06", name: "Dining Area", type: "dining", elevation: 310, risk_level: 3, supplies: 4, image_path: "assets/locations/L06-dining-area.svg" },
+    { location_id: "L07", name: "Bridal Preparation Room", type: "preparation", elevation: 260, risk_level: 2, supplies: 9, image_path: "assets/locations/L07-bridal-preparation-room.svg" },
+    { location_id: "L08", name: "Wedding Hall", type: "hall", elevation: 290, risk_level: 2, supplies: 15, image_path: "assets/locations/L08-wedding-hall.svg" },
+    { location_id: "L09", name: "Guest Table Area", type: "dining", elevation: 330, risk_level: 4, supplies: 3, image_path: "assets/locations/L09-guest-table-area.svg" },
+    { location_id: "L10", name: "Main Kitchen", type: "kitchen", elevation: 380, risk_level: 4, supplies: 2, image_path: "assets/locations/L10-main-kitchen.svg" },
+    { location_id: "L11", name: "Service Corridor", type: "corridor", elevation: 400, risk_level: 4, supplies: 5, image_path: "assets/locations/L11-service-corridor.svg" },
+    { location_id: "L12", name: "Groom Preparation Room", type: "preparation", elevation: 540, risk_level: 2, supplies: 14, image_path: "assets/locations/L12-groom-preparation-room.svg" },
+    { location_id: "L13", name: "Catering Storage", type: "storage", elevation: 430, risk_level: 3, supplies: 7, image_path: "assets/locations/L13-catering-storage.svg" },
+    { location_id: "L14", name: "Emergency Exit B", type: "exit", elevation: 460, risk_level: 2, supplies: 11, image_path: "assets/locations/L14-emergency-exit-b.svg" },
+    { location_id: "L15", name: "Storage Room", type: "storage", elevation: 500, risk_level: 5, supplies: 1, image_path: "assets/locations/L15-storage-room.svg" }
   ],
   trails: [
     { source: "L01", destination: "L02", distance: 2.5, travel_time: 35, danger_score: 2, status: "open" },
